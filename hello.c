@@ -1,6 +1,6 @@
 #include <stdio.h>
 
 int main(void) {
-    printf("Hello, Kagawa!\n");
+    printf("Hello, Takamatsu!\n");
     return 0;
 }
