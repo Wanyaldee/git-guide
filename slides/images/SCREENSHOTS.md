@@ -9,3 +9,4 @@
 - [ ] git commit の後の Git Graph（main が新しいコミットに移動） (02-commit-after.png)
 - [ ] VS Code で差分を開いたところ（赤が削除・緑が追加） (02-diff.png)
 - [ ] revert の後の Git Graph（Revert コミットが増えた様子） (03-revert-after.png)
+- [ ] VS Code でコンフリクトしたファイルを開いたところ（Accept Current / Incoming / Both） (04-conflict-vscode.png)
