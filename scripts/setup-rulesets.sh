@@ -48,7 +48,7 @@ upsert protect-practice-tags "$(cat <<EOF
   "name": "protect-practice-tags",
   "target": "tag",
   "enforcement": "active",
-  "conditions": { "ref_name": { "include": ["refs/tags/practice/*"], "exclude": [] } },
+  "conditions": { "ref_name": { "include": ["refs/tags/practice-start/*"], "exclude": [] } },
   "rules": [{ "type": "deletion" }, { "type": "update" }, { "type": "non_fast_forward" }],
   "bypass_actors": $admin_bypass
 }

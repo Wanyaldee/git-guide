@@ -167,3 +167,28 @@ section .badge {
   font-size: 20px;
   font-weight: 700;
 }
+
+/* 図の大きさ：1枚で使うときと2カラムで並べるとき */
+section p > img { max-height: 300px; display: block; margin: 8px auto; }
+section .cols p > img { max-height: 280px; }
+section .small { font-size: 21px; }
+section .muted { color: var(--muted); }
+
+/* 「やってみよう」の枠 */
+section .try {
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px 22px;
+  background: #f2f9fd;
+}
+section .try h3 { color: var(--accent); margin: 0 0 6px; }
+
+/* 1行で言うと */
+section .one {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--navy);
+  border-left: 8px solid var(--accent);
+  padding-left: 16px;
+  margin: 8px 0 20px;
+}

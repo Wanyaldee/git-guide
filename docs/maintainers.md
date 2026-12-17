@@ -11,7 +11,7 @@
 |---|---|---|
 | `protect-main` | デフォルトブランチ | 削除・force push・更新（直接 push） |
 | `protect-practice-branches` | `refs/heads/practice/*` | 削除・force push |
-| `protect-practice-tags` | `refs/tags/practice/*` | 削除・更新・force push |
+| `protect-practice-tags` | `refs/tags/practice-start/*` | 削除・更新・force push |
 
 設定を変えたいときは、スクリプトを編集してもう一度実行します（同じ名前の Ruleset は上書き更新されます）。
 
@@ -24,4 +24,4 @@ collaborator を追加しないでください。追加すると、その人は 
 
 ## 練習用ブランチ
 
-`scripts/practice/<name>.sh` が練習の状態を作り、`scripts/publish-practice.sh <name>` が `practice/<name>` ブランチとタグを push します。作者と日時を固定しているので、作り直しても同じコミットハッシュになります。
+`scripts/practice/<name>.sh` が練習の状態を作り、`scripts/publish-practice.sh <name>` が `practice/<name>` ブランチと、開始地点のタグ `practice-start/<name>` を push します（ブランチと同じ名前のタグにすると `git switch` で「名前があいまい」と警告が出るため、タグ名を分けています）。作者と日時を固定しているので、作り直しても同じコミットハッシュになります。

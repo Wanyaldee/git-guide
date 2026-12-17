@@ -85,6 +85,18 @@ describe("checkDeck", () => {
   });
 });
 
+describe("checkDeck: 太字の崩れ", () => {
+  it("全角カッコで終わる太字の直後に文字が続くとエラー", () => {
+    const r = checkDeck(deckPath, front() + "各コミットは**1つ前（親）**を覚えている\n", none);
+    expect(r.errors.some((e) => e.startsWith("太字が崩れます"))).toBe(true);
+  });
+
+  it("全角カッコで終わる太字でも、後ろが空白や句読点なら OK", () => {
+    const r = checkDeck(deckPath, front() + "**ID（ハッシュ）** が付く。**写真（全体）**。\n", none);
+    expect(r.errors).toEqual([]);
+  });
+});
+
 describe("checkScreenshotList", () => {
   it("未完了の項目を警告として返す", () => {
     const w = checkScreenshotList("- [x] 撮影済み\n- [ ] 02-basic: add前後\n");

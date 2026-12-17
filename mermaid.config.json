@@ -19,6 +19,7 @@
   },
   "gitGraph": {
     "mainBranchName": "main",
-    "showCommitLabel": true
+    "showCommitLabel": true,
+    "rotateCommitLabel": false
   }
 }

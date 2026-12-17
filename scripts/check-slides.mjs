@@ -42,6 +42,21 @@ export function checkDeck(path, src, practiceNames) {
     if (hit) errors.push(`実データ禁止の文字列があります: ${hit[0]}`);
   }
 
+  // markdown の仕様で、記号で終わる太字の直後に文字が続くと（例: **親（parent）**を）太字にならない
+  const { body } = parseFrontMatter(src);
+  const prose = body.replace(/```[\s\S]*?```/g, "");
+  for (const m of prose.matchAll(/\*\*([^*\n]+?)\*\*/gu)) {
+    const inner = m[1];
+    const before = prose[m.index - 1] ?? " ";
+    const after = prose[m.index + m[0].length] ?? " ";
+    const isWord = (c) => !/[\s\p{P}\p{S}]/u.test(c);
+    const badClose = /\p{P}$/u.test(inner) && isWord(after);
+    const badOpen = /^\p{P}/u.test(inner) && isWord(before);
+    if (badClose || badOpen) {
+      errors.push(`太字が崩れます（記号の前後に空白を入れるか <strong> を使う）: ${before}${m[0]}${after}`);
+    }
+  }
+
   for (const [, ref] of src.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)) {
     if (/^https?:/.test(ref)) continue;
     if (!existsSync(join(dirname(path), ref))) errors.push(`画像がありません: ${ref}`);
