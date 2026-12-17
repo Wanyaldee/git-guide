@@ -14,7 +14,7 @@
   --color-code: oklch(24% 0.012 50); --color-code-ink: oklch(95.5% 0.012 60); --color-code-muted: oklch(72% 0.02 60); --color-code-string: oklch(85% 0.07 55); --color-code-keyword: oklch(82% 0.06 230);
   --color-accent: oklch(52% 0.14 42); --color-accent-ink: oklch(98% 0.006 70); --color-focus: oklch(52% 0.14 42);
   --font-display: "BIZ UDPGothic", "Noto Sans CJK JP", sans-serif; --font-body: "BIZ UDPGothic", "Noto Sans CJK JP", sans-serif; --font-outlier: var(--font-body);
-  --font-code: "BIZ UDGothic", ui-monospace, monospace; --display-weight: 700;
+  --font-code: "Source Code Pro", "BIZ UDGothic", ui-monospace, monospace; --display-weight: 700;
   --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: 0;
 }

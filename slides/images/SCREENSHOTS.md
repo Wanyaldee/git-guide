@@ -8,3 +8,4 @@
 - [ ] git status の後：変更したファイルが VS Code のソース管理に出ている様子 (02-status.png)
 - [ ] git commit の後の Git Graph（main が新しいコミットに移動） (02-commit-after.png)
 - [ ] VS Code で差分を開いたところ（赤が削除・緑が追加） (02-diff.png)
+- [ ] revert の後の Git Graph（Revert コミットが増えた様子） (03-revert-after.png)

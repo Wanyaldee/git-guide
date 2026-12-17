@@ -23,7 +23,7 @@
   --color-code-keyword: oklch(82% 0.06 230);
   --color-code-number: oklch(84% 0.08 140);
   --font-body: "BIZ UDPGothic", "Noto Sans CJK JP", sans-serif;
-  --font-code: "BIZ UDGothic", "Noto Sans Mono CJK JP", monospace;
+  --font-code: "DejaVu Sans Mono", "BIZ UDGothic", "Noto Sans Mono CJK JP", monospace;
   --band-top: 18px;
   --band-bottom: 22px;
 }
