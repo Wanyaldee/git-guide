@@ -1,194 +1,210 @@
+/* Hallmark · shape: kept, a 1280x720 slide deck · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(98% 0.006 70) · accent: oklch(52% 0.14 42) · display: BIZ UDPGothic · body: BIZ UDPGothic · hero: the title slide, left-set over a tall orange band · nav: a running head per chapter · footer: the affiliation on the bottom band · signature: the orange bands of 番外編, chapter dividers set on the orange field
+ * axes: light/grotesk-sans/warm · posture: bands · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V3 · weakest: V, a deck repeats one frame by nature; the chapter dividers on the orange field break the run */
+/* Hallmark · dropped every eyebrow ("1. SNAPSHOT" and kin) and the chapter number over each divider · 54 and 67 name them; the chapter name now runs as the Marp header */
 /* @theme kosen-guide */
-/* 番外編（pptx）のデザインを再現する：紺の表紙・章扉、白の本文、上下のオレンジ帯 */
 @import "default";
 
 :root {
-  --navy: #0f2742;
-  --blue: #165e83;
-  --accent: #1a9cd8;
-  --band: #f4a27b;
-  --text: #333a44;
-  --muted: #6b7380;
-  --card: #f8f9fb;
-  --line: #dfe3e8;
+  --color-paper: oklch(98% 0.006 70);
+  --color-paper-2: oklch(95.5% 0.012 60);
+  --color-paper-3: oklch(92% 0.016 55);
+  --color-ink: oklch(24% 0.012 50);
+  --color-ink-2: oklch(36% 0.012 50);
+  --color-muted: oklch(47% 0.015 55);
+  --color-rule: oklch(84% 0.015 55);
+  --color-band: oklch(78.5% 0.111 46);
+  --color-accent: oklch(52% 0.14 42);
+  --color-code: oklch(24% 0.012 50);
+  --color-code-ink: oklch(95.5% 0.012 60);
+  --color-code-muted: oklch(72% 0.02 60);
+  --color-code-string: oklch(85% 0.07 55);
+  --color-code-keyword: oklch(82% 0.06 230);
+  --color-code-number: oklch(84% 0.08 140);
+  --font-body: "BIZ UDPGothic", "Noto Sans CJK JP", sans-serif;
+  --font-code: "BIZ UDGothic", "Noto Sans Mono CJK JP", monospace;
+  --band-top: 18px;
+  --band-bottom: 22px;
 }
 
 section {
   width: 1280px;
   height: 720px;
-  padding: 72px 88px 64px;
-  font-family: "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  padding: 80px 88px 72px;
+  font-family: var(--font-body);
   font-size: 26px;
   line-height: 1.6;
-  color: var(--text);
-  background: #fff;
-  /* 上下のオレンジ帯（border だとフッターが切れるので inset の影で描く）*/
-  box-shadow: inset 0 18px 0 var(--band), inset 0 -22px 0 var(--band);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  /* 上下のオレンジ帯（番外編から引き継ぐ。border だとフッターが切れるので inset の影で描く）*/
+  box-shadow: inset 0 var(--band-top) 0 var(--color-band), inset 0 calc(-1 * var(--band-bottom)) 0 var(--color-band);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  word-break: auto-phrase;
+  line-break: strict;
 }
-section { display: flex; flex-direction: column; justify-content: flex-start; }
 section > * { flex: none; }
 
-/* 章ラベル（例: <p class="eyebrow">2. BASIC</p>）*/
-section .eyebrow {
-  margin: 0 0 4px;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--blue);
-}
-
 section h1,
-section h2 {
-  color: var(--navy);
+section h2,
+section h3 {
+  color: var(--color-ink);
   font-weight: 700;
-  margin: 0 0 24px;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-wrap: balance;
 }
-section h1 { font-size: 48px; }
-section h2 { font-size: 40px; }
-section h3 { font-size: 30px; color: var(--navy); margin: 0 0 12px; }
-section strong { color: var(--navy); }
-section a { color: var(--accent); }
+section h1 { font-size: 48px; margin: 0 0 24px; }
+section h2 { font-size: 40px; margin: 0 0 24px; }
+section h3 { font-size: 30px; margin: 0 0 12px; }
+section strong { color: var(--color-ink); }
+section a { color: var(--color-accent); }
+section a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+section a:active { color: var(--color-ink); }
+section ::selection { background: var(--color-band); color: var(--color-ink); }
 
 section ul,
 section ol { margin: 0; padding-left: 1.2em; }
-section li { margin: 6px 0; }
+section li { margin: 8px 0; }
 
-/* コード：番外編の端末画像に合わせた暗い背景 */
+/* 章の名前を各スライドの上に小さく（Marp の header）*/
+section header {
+  top: 30px;
+  left: 88px;
+  right: 88px;
+  font-size: 18px;
+  color: var(--color-muted);
+}
+
+/* コード：暗い面に明るい文字 */
 section pre {
-  background: #2b0f2e;
-  color: #f2f2f2;
-  border-radius: 6px;
-  padding: 14px 20px;
-  font-size: 22px;
+  font-size: 20px;
+  background: var(--color-code);
+  color: var(--color-code-ink);
+  border-radius: 0;
+  padding: 16px 24px;
+  font-family: var(--font-code);
   line-height: 1.45;
 }
-section pre code { background: transparent; color: inherit; }
-/* 暗い背景で読める配色に上書き */
+section pre code { background: transparent; color: inherit; font-family: inherit; }
 section pre .hljs-string,
-section pre .hljs-attr { color: #f4c9a8; }
+section pre .hljs-attr { color: var(--color-code-string); }
 section pre .hljs-keyword,
 section pre .hljs-built_in,
-section pre .hljs-meta { color: #8fd3ff; }
-section pre .hljs-comment { color: #a9a0aa; font-style: italic; }
+section pre .hljs-meta { color: var(--color-code-keyword); }
+section pre .hljs-comment { color: var(--color-code-muted); font-style: normal; }
 section pre .hljs-number,
 section pre .hljs-literal,
-section pre .hljs-variable { color: #b9f2a1; }
+section pre .hljs-variable { color: var(--color-code-number); }
 section :not(pre) > code {
-  background: #eef2f6;
-  color: var(--navy);
-  padding: 0 6px;
-  border-radius: 4px;
+  font-family: var(--font-code);
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  padding: 0 4px;
+  border-radius: 0;
   font-size: 0.9em;
 }
 
-section table { border-collapse: collapse; font-size: 22px; width: 100%; }
-section th { background: var(--blue); color: #fff; text-align: left; }
+/* 表：見出し行の上に太い罫、行の間は細い罫 */
+section table { border-collapse: collapse; font-size: 22px; width: 100%; border-top: 3px solid var(--color-ink); }
+section th {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-weight: 700;
+  text-align: left;
+}
 section th,
-section td { border: 1px solid #222; padding: 8px 12px; }
-section tr:nth-child(even) td { background: #f0f3f6; }
+section td { border: 0; border-bottom: 1px solid var(--color-rule); padding: 12px 16px; }
+section tr:nth-child(even) td { background: transparent; }
 
-/* 注意ボックス（<div class="note">…</div>）*/
+/* 注意（<div class="note">…</div>）：一段濃い紙 */
 section .note {
-  background: #fdefe7;
-  border-radius: 8px;
+  background: var(--color-paper-2);
   padding: 16px 24px;
-  color: #7a3a12;
+  color: var(--color-ink);
   font-weight: 700;
 }
 
 /* 2カラム（<div class="cols"><div>…</div><div>…</div></div>）*/
-section .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+section .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
 
 section img { max-width: 100%; }
 section figure,
 section .figure { text-align: center; }
-section .caption { text-align: center; font-size: 22px; color: var(--text); }
+section .caption { text-align: center; font-size: 22px; color: var(--color-ink-2); }
 
 /* フッター：下のオレンジ帯の上に右寄せ */
 section footer {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 22px;
+  height: var(--band-bottom);
   padding: 0 12px;
   text-align: right;
   font-size: 13px;
-  line-height: 22px;
-  color: #3a2a20;
-  letter-spacing: 0.02em;
+  line-height: var(--band-bottom);
+  color: var(--color-ink);
 }
 section::after {
   right: 88px;
-  bottom: 30px;
+  bottom: 32px;
   font-size: 16px;
-  color: var(--muted);
+  color: var(--color-muted);
 }
 
-/* 表紙・章扉：紺の背景 + 右上の丸 */
-section.title,
+/* 表紙：左寄せ、下の帯を太くしてオレンジの面に */
+section.title {
+  --band-bottom: 168px;
+  justify-content: center;
+  padding-bottom: 200px;
+}
+section.title h1 { font-size: 64px; margin: 0 0 16px; }
+section.title h2 { font-size: 32px; color: var(--color-ink-2); margin: 0 0 32px; }
+section.title p { color: var(--color-ink-2); font-size: 24px; margin: 0; }
+section.title footer { height: 22px; line-height: 22px; }
+section.title::after { color: var(--color-ink); }
+
+/* 章扉：オレンジの面に大きな見出し */
 section.section {
-  background: var(--navy);
-  color: #fff;
+  background: var(--color-band);
   justify-content: center;
 }
-section.title::before,
-section.section::before {
-  content: "";
-  position: absolute;
-  top: 40px;
-  right: 72px;
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  background: var(--blue);
-  box-shadow: 64px -40px 0 -36px var(--accent);
-}
-section.title h1,
-section.section h1 { color: #fff; }
-section.title { text-align: center; }
-section.title h1 { font-size: 64px; margin-top: 120px; }
-section.title h2 { font-size: 30px; font-weight: 400; color: #c9d3de; }
-section.title p { color: #f4c9a8; font-weight: 700; font-size: 22px; }
-section.title::after,
-section.section::after { color: #8090a4; }
+section.section header { display: none; }
+section.section h1 { font-size: 72px; margin: 0 0 16px; }
+section.section p { color: var(--color-ink); font-size: 28px; margin: 0; }
+section.section::after { color: var(--color-ink); }
 
-section.section { padding-left: 110px; }
-section.section .num { color: var(--accent); font-size: 36px; font-weight: 700; margin: 0; }
-section.section h1 { font-size: 64px; margin: 0; }
-section.section p { color: #c9d3de; font-size: 26px; margin: 0; }
-
-/* 区分バッジ（表紙に <span class="badge">必修</span>）*/
+/* 区分（表紙の <span class="badge">必修</span>）：飾らず文字だけ */
 section .badge {
   display: inline-block;
-  padding: 2px 16px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 8px;
 }
 
 /* 図の大きさ：1枚で使うときと2カラムで並べるとき */
 section p > img { max-height: 300px; display: block; margin: 8px auto; }
-section .cols p > img { max-height: 280px; }
+section .cols p > img { max-height: 240px; }
 section .small { font-size: 21px; }
-section .muted { color: var(--muted); }
+section .muted { color: var(--color-muted); }
 
-/* 「やってみよう」の枠 */
+/* 「やってみよう」：黒い枠 */
 section .try {
-  border: 2px solid var(--accent);
-  border-radius: 10px;
-  padding: 12px 22px;
-  background: #f2f9fd;
+  border: 2px solid var(--color-ink);
+  padding: 16px 24px;
+  background: var(--color-paper);
 }
-section .try h3 { color: var(--accent); margin: 0 0 6px; }
+section .try h3 { margin: 0 0 8px; }
 
-/* 1行で言うと */
+/* 1行で言うと：上に太い罫を引いた一文 */
 section .one {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 700;
-  color: var(--navy);
-  border-left: 8px solid var(--accent);
-  padding-left: 16px;
+  color: var(--color-ink);
+  border-top: 3px solid var(--color-ink);
+  padding-top: 12px;
   margin: 8px 0 20px;
 }

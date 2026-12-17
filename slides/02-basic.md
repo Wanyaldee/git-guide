@@ -18,34 +18,44 @@ footer: "NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technica
 
 ---
 
-<p class="eyebrow">2. BASIC</p>
 
 ## この章の準備
 
 01 で clone していなければ、練習用の状態を取ってきます。
 
+<div class="cols">
+<div>
+
 ```bash
 $ cd ~
-$ git clone -b practice/02-first-commit --single-branch \
-    https://github.com/Wanyaldee/git-guide.git practice-02
+$ git clone -b practice/02-first-commit \
+    --single-branch \
+    https://github.com/Wanyaldee/git-guide.git \
+    practice-02
 $ cd practice-02 && code .
 ```
 
-スタート時点の状態：
+</div>
+<div>
+
+**スタート時点の状態**
 
 ```mermaid
 gitGraph BT:
   commit id: "第1回: 作成"
-  commit id: "第1回: Hello" tag: "HEAD → main"
+  commit id: "第1回: Hello ← HEAD"
 ```
+
+</div>
+</div>
 
 <p class="small">※ clone するとブランチ名は practice/02-first-commit ですが、この章の図では main と書きます。</p>
 
 ---
 
 <!-- _class: section -->
+<!-- header: "git status" -->
 
-<p class="num">02</p>
 
 # git status
 
@@ -53,7 +63,6 @@ gitGraph BT:
 
 ---
 
-<p class="eyebrow">2. STATUS</p>
 
 ## git status
 
@@ -87,7 +96,6 @@ no changes added to commit
 
 ---
 
-<p class="eyebrow">2. STATUS</p>
 
 ## VS Code ではこう見える
 
@@ -98,8 +106,8 @@ no changes added to commit
 ---
 
 <!-- _class: section -->
+<!-- header: "git add" -->
 
-<p class="num">02</p>
 
 # git add
 
@@ -107,7 +115,6 @@ no changes added to commit
 
 ---
 
-<p class="eyebrow">2. ADD</p>
 
 ## git add
 
@@ -145,8 +152,8 @@ $ git add -p             # 変更を1かたまりずつ確認しながら選ぶ�
 ---
 
 <!-- _class: section -->
+<!-- header: "git commit" -->
 
-<p class="num">02</p>
 
 # git commit
 
@@ -154,7 +161,6 @@ $ git add -p             # 変更を1かたまりずつ確認しながら選ぶ�
 
 ---
 
-<p class="eyebrow">2. COMMIT</p>
 
 ## git commit
 
@@ -168,7 +174,7 @@ $ git add -p             # 変更を1かたまりずつ確認しながら選ぶ�
 ```mermaid
 gitGraph BT:
   commit id: "作成"
-  commit id: "Hello" tag: "HEAD → main"
+  commit id: "Hello ← HEAD"
 ```
 
 </div>
@@ -180,7 +186,7 @@ gitGraph BT:
 gitGraph BT:
   commit id: "作成"
   commit id: "Hello"
-  commit id: "第2回: 名前を表示" tag: "HEAD → main"
+  commit id: "名前を表示 ← HEAD"
 ```
 
 </div>
@@ -192,7 +198,6 @@ $ git commit -m "第2回: 名前を表示するように変更"
 
 ---
 
-<p class="eyebrow">2. COMMIT</p>
 
 ## Git Graph ではこう見える
 
@@ -202,7 +207,6 @@ $ git commit -m "第2回: 名前を表示するように変更"
 
 ---
 
-<p class="eyebrow">2. COMMIT</p>
 
 ## よいコミットメッセージ
 
@@ -238,8 +242,8 @@ $ git commit -m "第2回: 名前を表示するように変更"
 ---
 
 <!-- _class: section -->
+<!-- header: "git diff" -->
 
-<p class="num">02</p>
 
 # git diff
 
@@ -247,7 +251,6 @@ $ git commit -m "第2回: 名前を表示するように変更"
 
 ---
 
-<p class="eyebrow">2. DIFF</p>
 
 ## git diff
 
@@ -271,7 +274,6 @@ $ git diff
 
 ---
 
-<p class="eyebrow">2. DIFF</p>
 
 ## どこと、どこを比べる？
 
@@ -291,7 +293,6 @@ flowchart LR
 
 ---
 
-<p class="eyebrow">2. DIFF</p>
 
 ## VS Code で差分を見る
 
@@ -302,8 +303,8 @@ flowchart LR
 ---
 
 <!-- _class: section -->
+<!-- header: "git log" -->
 
-<p class="num">02</p>
 
 # git log
 
@@ -311,7 +312,6 @@ flowchart LR
 
 ---
 
-<p class="eyebrow">2. LOG</p>
 
 ## git log
 
@@ -332,7 +332,6 @@ $ git log --since="2 weeks ago"       # 最近2週間だけ
 
 ---
 
-<p class="eyebrow">2. FLOW</p>
 
 ## 基本の流れ（まとめ）
 
@@ -345,7 +344,6 @@ flowchart LR
 
 ---
 
-<p class="eyebrow">2. TRY</p>
 
 <div class="try">
 
@@ -362,7 +360,6 @@ flowchart LR
 
 ---
 
-<p class="eyebrow">2. SUMMARY</p>
 
 ## まとめ
 

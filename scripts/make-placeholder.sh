@@ -11,11 +11,11 @@ tmp=$(mktemp --suffix=.html)
 trap 'rm -f "$tmp"' EXIT
 cat > "$tmp" <<HTML
 <html><body style="margin:0;width:1200px;height:600px;display:flex;align-items:center;justify-content:center;
-background:repeating-linear-gradient(45deg,#f3f5f8 0 24px,#e9edf2 24px 48px);font-family:'Noto Sans CJK JP',sans-serif">
-<div style="text-align:center;color:#165e83;border:4px dashed #165e83;padding:40px 64px;background:#fff">
+background:repeating-linear-gradient(45deg,#f6eee8 0 24px,#eee2db 24px 48px);font-family:'BIZ UDPGothic',sans-serif">
+<div style="text-align:center;color:#241e1a;border:4px dashed #241e1a;padding:40px 64px;background:#fbf8f4">
 <div style="font-size:44px;font-weight:700">Git Graph スクショ差し替え予定</div>
-<div style="font-size:30px;margin-top:16px;color:#333a44">$caption</div>
-<div style="font-size:22px;margin-top:12px;color:#6b7380">images/$name.png</div></div></body></html>
+<div style="font-size:30px;margin-top:16px;color:#241e1a">$caption</div>
+<div style="font-size:22px;margin-top:12px;color:#625953">images/$name.png</div></div></body></html>
 HTML
 "$chrome" --no-sandbox --hide-scrollbars --window-size=1200,600 --screenshot="$out" "file://$tmp" >/dev/null 2>&1
 grep -q "($name.png)" "$here/slides/images/SCREENSHOTS.md" || echo "- [ ] $caption ($name.png)" >> "$here/slides/images/SCREENSHOTS.md"

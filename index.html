@@ -6,33 +6,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="香川高専の演習向け Git ガイド（詳細編）。仕組みからコマンドの意味、日記・ES・レポート・タスク管理への活用まで。" />
     <title>Gitの使い方【詳細編】</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <header class="hero">
-      <div class="wrap">
-        <p class="eyebrow">番外編の続き</p>
+    <header class="masthead">
+      <div class="container masthead__inner">
         <h1>Gitの使い方【詳細編】</h1>
-        <p class="lead">コマンドを打つと履歴がどう変わるのかを、図と Git Graph で確かめながら学ぶスライド集です。</p>
-        <p class="env">対象環境：WSL（Ubuntu）＋ VS Code ＋ Git Graph</p>
+        <p class="lead">番外編の続きです。コマンドを打つと履歴がどう変わるのかを、図と Git Graph で確かめながら学ぶスライド集です。</p>
       </div>
     </header>
 
-    <main class="wrap">
-      <section class="callout">
-        <h2>このリポジトリ自体が教材です</h2>
-        <p>スライドを作ってきた履歴がそのまま残っています。clone して、VS Code の Git Graph で眺めてみましょう。</p>
-        <pre><code>git clone https://github.com/Wanyaldee/git-guide.git
-cd git-guide
-code .</code></pre>
-        <p>各スライドの「やってみよう」では、<code>practice/…</code> ブランチに練習用の状態を用意しています。</p>
-        <p class="warn">練習や改造は<strong>自分のリポジトリ</strong>でやってください。このリポジトリの <code>main</code> には作者以外 push もマージもできません（Pull Request での誤字報告は歓迎です）。</p>
+    <main>
+      <section class="decks" aria-label="スライド一覧">
+        <div class="container">
+          <div id="decks"><p>読み込み中…</p></div>
+        </div>
       </section>
 
-      <div id="decks"><p>読み込み中…</p></div>
+      <section class="practice" id="practice">
+        <div class="container practice__grid">
+          <div class="practice__head">
+            <h2>このリポジトリ自体が教材です</h2>
+            <p class="lead">スライドを作ってきた履歴がそのまま残っています。clone して、VS Code の Git Graph で眺めてみましょう。</p>
+          </div>
+          <dl class="facts">
+            <div class="facts__row">
+              <dt>対象環境</dt>
+              <dd>WSL（Ubuntu）＋ VS Code ＋ Git Graph</dd>
+            </div>
+            <div class="facts__row">
+              <dt>clone</dt>
+              <dd>
+                <pre><code>git clone https://github.com/Wanyaldee/git-guide.git
+cd git-guide
+code .</code></pre>
+              </dd>
+            </div>
+            <div class="facts__row">
+              <dt>練習用ブランチ</dt>
+              <dd>各スライドの「やってみよう」では、<code>practice/…</code> ブランチに練習用の状態を用意しています。</dd>
+            </div>
+            <div class="facts__row">
+              <dt>push とマージ</dt>
+              <dd>練習や改造は<strong>自分のリポジトリ</strong>でやってください。このリポジトリの <code>main</code> には作者以外 push もマージもできません（Pull Request での誤字報告は歓迎です）。</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
+    <footer class="colophon">
+      <div class="container colophon__inner">
         <p>NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technical Assistant Koya Okada</p>
         <p>スライド本文：CC BY 4.0 ／ コード：MIT ／ <a href="https://github.com/Wanyaldee/git-guide">GitHub</a></p>
       </div>

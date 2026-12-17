@@ -18,7 +18,6 @@ footer: "NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technica
 
 ---
 
-<p class="eyebrow">0. INTRODUCTION</p>
 
 ## このガイドについて
 
@@ -33,7 +32,6 @@ footer: "NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technica
 
 ---
 
-<p class="eyebrow">0. INTRODUCTION</p>
 
 ## スライドの全体像
 
@@ -48,7 +46,6 @@ footer: "NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technica
 
 ---
 
-<p class="eyebrow">0. INTRODUCTION</p>
 
 ## 各コマンドの説明の読み方
 
@@ -62,8 +59,8 @@ footer: "NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technica
 ---
 
 <!-- _class: section -->
+<!-- header: "番外編のおさらいと補足" -->
 
-<p class="num">00</p>
 
 # 番外編のおさらいと補足
 
@@ -71,7 +68,6 @@ footer: "NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technica
 
 ---
 
-<p class="eyebrow">0. REVIEW</p>
 
 ## 番外編で使ったコマンド
 
@@ -86,7 +82,6 @@ footer: "NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technica
 
 ---
 
-<p class="eyebrow">0. SETUP</p>
 
 ## 補足1：最初のブランチ名を main にする
 
@@ -106,7 +101,6 @@ $ git branch -m master main
 
 ---
 
-<p class="eyebrow">0. SETUP</p>
 
 ## 補足2：メールアドレスは公開される
 
@@ -124,7 +118,6 @@ $ git config --global user.email "12345678+yourname@users.noreply.github.com"
 
 ---
 
-<p class="eyebrow">0. SETUP</p>
 
 ## 補足3：エディタと設定の確認
 
@@ -147,8 +140,8 @@ core.editor=code --wait
 ---
 
 <!-- _class: section -->
+<!-- header: "Git Graph を入れる" -->
 
-<p class="num">00</p>
 
 # Git Graph を入れる
 
@@ -156,7 +149,6 @@ core.editor=code --wait
 
 ---
 
-<p class="eyebrow">0. GIT GRAPH</p>
 
 ## Git Graph とは
 
@@ -180,7 +172,6 @@ VS Code を WSL に接続した状態（左下に `WSL: Ubuntu`）で、拡張�
 
 ---
 
-<p class="eyebrow">0. GIT GRAPH</p>
 
 ## Git Graph の画面の見方
 
@@ -191,8 +182,8 @@ VS Code を WSL に接続した状態（左下に `WSL: Ubuntu`）で、拡張�
 ---
 
 <!-- _class: section -->
+<!-- header: "練習用リポジトリの使い方" -->
 
-<p class="num">00</p>
 
 # 練習用リポジトリの使い方
 
@@ -200,7 +191,6 @@ VS Code を WSL に接続した状態（左下に `WSL: Ubuntu`）で、拡張�
 
 ---
 
-<p class="eyebrow">0. PRACTICE</p>
 
 ## 練習用の状態をダウンロードする
 
@@ -220,7 +210,6 @@ $ code .
 
 ---
 
-<p class="eyebrow">0. PRACTICE</p>
 
 ## このリポジトリには push できません
 
@@ -237,7 +226,6 @@ push の練習をしたいときは、**自分の GitHub に Private リポジ�
 
 ---
 
-<p class="eyebrow">0. SUMMARY</p>
 
 ## まとめ
 

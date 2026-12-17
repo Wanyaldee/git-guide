@@ -18,7 +18,6 @@ footer: "NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technica
 
 ---
 
-<p class="eyebrow">1. MODEL</p>
 
 ## なぜ仕組みから？
 
@@ -33,8 +32,8 @@ footer: "NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technica
 ---
 
 <!-- _class: section -->
+<!-- header: "コミットは「写真」" -->
 
-<p class="num">01</p>
 
 # コミットは「写真」
 
@@ -42,7 +41,6 @@ Git は差分ではなく、その時点の全体を記録する
 
 ---
 
-<p class="eyebrow">1. SNAPSHOT</p>
 
 ## コミット ＝ その瞬間の写真
 
@@ -59,7 +57,6 @@ flowchart LR
 
 ---
 
-<p class="eyebrow">1. SNAPSHOT</p>
 
 ## コミットには ID がある
 
@@ -77,7 +74,6 @@ $ git log --oneline
 
 ---
 
-<p class="eyebrow">1. SNAPSHOT</p>
 
 ## 親をたどると履歴になる
 
@@ -90,13 +86,13 @@ gitGraph BT:
   commit id: "a1b2c3d 課題1"
 ```
 
-<p class="small">新しいコミットは右（Git Graph では上）に足されていきます。古いコミットが書き換わることはありません。</p>
+<p class="small">新しいコミットは上に足されていきます（Git Graph と同じ向き）。古いコミットが書き換わることはありません。</p>
 
 ---
 
 <!-- _class: section -->
+<!-- header: "3つの場所" -->
 
-<p class="num">01</p>
 
 # 3つの場所
 
@@ -104,7 +100,6 @@ gitGraph BT:
 
 ---
 
-<p class="eyebrow">1. THREE AREAS</p>
 
 ## ファイルは3つの場所を移動する
 
@@ -123,7 +118,6 @@ flowchart LR
 
 ---
 
-<p class="eyebrow">1. THREE AREAS</p>
 
 ## なぜステージがあるの？
 
@@ -143,7 +137,6 @@ $ git commit -m "第3回: 実験メモを追加"
 
 ---
 
-<p class="eyebrow">1. THREE AREAS</p>
 
 ## ファイルの状態
 
@@ -165,8 +158,8 @@ stateDiagram-v2
 ---
 
 <!-- _class: section -->
+<!-- header: "ブランチと HEAD" -->
 
-<p class="num">01</p>
 
 # ブランチと HEAD
 
@@ -174,11 +167,13 @@ stateDiagram-v2
 
 ---
 
-<p class="eyebrow">1. BRANCH</p>
 
 ## ブランチ ＝ コミットに貼った付箋
 
 <p class="one">ブランチは、どれか1つのコミットを指す名前つきの付箋</p>
+
+<div class="cols">
+<div>
 
 ```mermaid
 gitGraph BT:
@@ -190,12 +185,17 @@ gitGraph BT:
   commit id: "README 修正"
 ```
 
+</div>
+<div>
+
 - `main` も `feature` も、ただの付箋（ポインタ）です。ブランチを作ってもファイルはコピーされません
 - コミットすると、**今いるブランチの付箋が新しいコミットへ移動**します
 
+</div>
+</div>
+
 ---
 
-<p class="eyebrow">1. HEAD</p>
 
 ## HEAD ＝ 「今ここ」
 
@@ -213,7 +213,6 @@ $ git log --oneline
 
 ---
 
-<p class="eyebrow">1. HEAD</p>
 
 ## コミットすると何が動く？
 
@@ -225,7 +224,7 @@ $ git log --oneline
 ```mermaid
 gitGraph BT:
   commit id: "A"
-  commit id: "B" tag: "HEAD → main"
+  commit id: "B ← HEAD"
 ```
 
 </div>
@@ -237,7 +236,7 @@ gitGraph BT:
 gitGraph BT:
   commit id: "A"
   commit id: "B"
-  commit id: "C（新）" tag: "HEAD → main"
+  commit id: "C（新） ← HEAD"
 ```
 
 </div>
@@ -247,7 +246,6 @@ gitGraph BT:
 
 ---
 
-<p class="eyebrow">1. GIT GRAPH</p>
 
 ## Git Graph ではこう見える
 
@@ -257,7 +255,6 @@ gitGraph BT:
 
 ---
 
-<p class="eyebrow">1. REPOSITORY</p>
 
 ## リポジトリの正体は `.git` フォルダ
 
@@ -273,7 +270,6 @@ $ ls -a
 
 ---
 
-<p class="eyebrow">1. TRY</p>
 
 <div class="try">
 
@@ -294,7 +290,6 @@ VS Code で開いて、Git Graph でも同じ2つのコミットが見えるこ�
 
 ---
 
-<p class="eyebrow">1. SUMMARY</p>
 
 ## まとめ
 

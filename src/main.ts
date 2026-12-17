@@ -1,5 +1,4 @@
-import "./style.css";
-import { CATEGORY_NOTE, groupDecks, type Deck } from "./decks.ts";
+import { CATEGORY_NOTE, groupDecks, splitTitle, type Deck } from "./decks.ts";
 
 const root = document.querySelector<HTMLDivElement>("#decks")!;
 
@@ -15,22 +14,26 @@ async function render(): Promise<void> {
     .map(
       (g) => `
       <section class="group">
-        <h2><span class="badge badge-${g.category}">${g.category}</span></h2>
-        <p class="note">${CATEGORY_NOTE[g.category]}</p>
-        <ul class="cards">
+        <div class="group__head">
+          <h2>${g.category}</h2>
+          <p>${CATEGORY_NOTE[g.category]}</p>
+        </div>
+        <ol class="rows">
           ${g.decks
-            .map(
-              (d) => `
-            <li class="card">
-              <h3>${escape(d.title)}</h3>
-              <p class="links">
+            .map((d) => {
+              const t = splitTitle(d.title);
+              return `
+            <li class="row">
+              <span class="row__num num" aria-hidden="true">${escape(t.num)}</span>
+              <h3 class="row__title"><span class="visually-hidden">${escape(t.num)} </span>${escape(t.text)}</h3>
+              <p class="row__links">
                 <a href="${d.html}">スライドを見る</a>
                 <a href="${d.pdf}" download>PDF</a>
               </p>
-            </li>`,
-            )
+            </li>`;
+            })
             .join("")}
-        </ul>
+        </ol>
       </section>`,
     )
     .join("");

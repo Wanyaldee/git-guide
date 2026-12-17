@@ -28,3 +28,4 @@ dist-ssr
 public/slides/
 public/decks.json
 build/
+.hallmark/

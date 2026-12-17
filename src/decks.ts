@@ -23,3 +23,9 @@ export function groupDecks(decks: Deck[]): { category: Category; decks: Deck[] }
     decks: decks.filter((d) => d.category === category).sort((a, b) => a.id.localeCompare(b.id)),
   })).filter((g) => g.decks.length > 0);
 }
+
+/** "02 基本コマンド：…" を番号と本文に分ける（一覧で番号を大きく置くため） */
+export function splitTitle(title: string): { num: string; text: string } {
+  const m = /^(\d+)\s+(.*)$/.exec(title);
+  return m ? { num: m[1], text: m[2] } : { num: "", text: title };
+}

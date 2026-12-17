@@ -1,46 +1,183 @@
-:root {
-  --navy: #0f2742;
-  --blue: #165e83;
-  --accent: #1a9cd8;
-  --band: #f4a27b;
-  --text: #333a44;
-  --muted: #6b7380;
-  --line: #dfe3e8;
-  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", system-ui, sans-serif;
-  color: var(--text);
-  line-height: 1.7;
+/* Hallmark · shape: Index-First · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(98% 0.006 70) · accent: oklch(52% 0.14 42) · display: BIZ UDPGothic · body: BIZ UDPGothic · hero: Banner · nav: none, the masthead is the hero · footer: colophon on the orange band · signature: the deck list set as numbered rows, the orange band of 番外編 above and below
+ * axes: light/grotesk-sans/warm · posture: bands · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V3 · weakest: V, an index of rows is the obvious answer for a list of decks; kept because the list is the reason to come, and the numbers carry it instead of cards */
+/* Hallmark · waive 77 · Index-First shape, the masthead then the deck index then the practice particulars · a course index is short by nature; it grows to 12 decks as they are written */
+/* Hallmark · waive 44c · hero: Banner, the first section starts at 349px · the deck list is the reason to come, so it shows above the fold */
+/* Hallmark · dropped eyebrow "番外編の続き" · 54 names it; folded into the lead as "番外編の続きです。" */
+@import url("./tokens.css");
+@import url("./base.css");
+
+body {
+  border-top: var(--space-md) solid var(--color-band);
+  line-height: 1.75;
 }
-* { box-sizing: border-box; }
-body { margin: 0; border-top: 10px solid var(--band); }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-a { color: var(--blue); }
-code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
 
-.hero { background: var(--navy); color: #fff; padding: 56px 0 48px; }
-.hero h1 { font-size: clamp(32px, 5vw, 48px); margin: 4px 0 12px; }
-.hero .eyebrow { color: var(--accent); font-weight: 700; margin: 0; }
-.hero .lead { color: #d6dde6; margin: 0 0 8px; }
-.hero .env { color: #f4c9a8; font-weight: 700; margin: 0; }
+/* 日本語の見出し・リードを文節で折り返す */
+h1,
+h2,
+h3,
+.lead {
+  word-break: auto-phrase;
+  line-break: strict;
+}
 
-.callout { margin: 32px 0; padding: 24px 28px; background: #f8f9fb; border: 1px solid var(--line); border-radius: 12px; }
-.callout h2 { margin-top: 0; color: var(--navy); }
-.callout pre { background: #2b0f2e; color: #f2f2f2; padding: 14px 18px; border-radius: 8px; overflow-x: auto; }
-.callout .warn { background: #fdefe7; color: #7a3a12; padding: 10px 14px; border-radius: 8px; }
+code,
+pre {
+  font-family: var(--font-code);
+}
 
-.group { margin: 40px 0; }
-.group h2 { margin: 0; }
-.group .note { color: var(--muted); margin: 4px 0 16px; }
-.badge { display: inline-block; padding: 2px 16px; border-radius: 999px; color: #fff; font-size: 18px; }
-.badge-必修 { background: var(--blue); }
-.badge-発展 { background: var(--accent); }
-.badge-活用 { background: #1b6e2e; }
-.badge-付録 { background: #8a3a9b; }
+a:hover {
+  color: var(--color-accent);
+}
+a:active {
+  color: var(--color-ink-2);
+}
 
-.cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-.card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: #fff; }
-.card h3 { margin: 0 0 12px; font-size: 18px; color: var(--navy); }
-.card .links { margin: 0; display: flex; gap: 16px; }
-.error { color: #b42318; }
+/* 表題：Banner。見出しと1文だけ、すぐ下に一覧 */
+.masthead {
+  padding-block: var(--space-3xl) var(--space-2xl);
+}
+.masthead h1 {
+  max-width: none;
+}
+.masthead .lead {
+  margin-top: var(--space-lg);
+  color: var(--color-ink-2);
+}
 
-.site-footer { margin-top: 64px; border-top: 10px solid var(--band); padding: 20px 0 32px; color: var(--muted); font-size: 14px; }
-.site-footer p { margin: 4px 0; }
+/* スライド一覧：区分ごとに、見出しを左・行を右 */
+.decks {
+  padding-bottom: var(--section-gap-s);
+}
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--gap-columns);
+  padding-top: var(--space-xl);
+  border-top: 3px solid var(--color-ink);
+}
+.group + .group {
+  margin-top: var(--space-3xl);
+}
+.group__head p {
+  margin-top: var(--space-sm);
+  color: var(--color-muted);
+}
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-lg);
+  padding-block: var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.row:first-child {
+  padding-top: 0;
+}
+.row__num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-3xl);
+  line-height: 1;
+  color: var(--color-accent);
+}
+.row__title {
+  max-width: none;
+}
+.row__links {
+  display: flex;
+  gap: var(--space-md);
+  white-space: nowrap;
+}
+
+/* 練習用リポジトリ：紙の色を一段変える */
+.practice {
+  background: var(--color-paper-2);
+  padding-block: var(--section-gap-s);
+}
+.practice__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-3xl);
+  align-items: start;
+}
+.practice__head .lead {
+  margin-top: var(--space-lg);
+}
+.facts {
+  margin: 0;
+  border-top: 3px solid var(--color-ink);
+}
+.facts__row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding-block: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.facts dt {
+  font-weight: 700;
+}
+.facts dd {
+  margin: 0;
+}
+.facts :not(pre) > code {
+  padding: 0 var(--space-2xs);
+  background: var(--color-paper-3);
+}
+.facts pre {
+  margin: 0;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-code);
+  color: var(--color-code-ink);
+  overflow-x: auto;
+  line-height: 1.6;
+}
+
+/* 奥付：番外編と同じオレンジの帯 */
+.colophon {
+  background: var(--color-band);
+  color: var(--color-band-ink);
+  padding-block: var(--space-xl) var(--space-2xl);
+  font-size: var(--text-sm);
+}
+.colophon__inner p {
+  max-width: none;
+}
+.colophon__inner p + p {
+  margin-top: var(--space-xs);
+}
+.colophon a:hover {
+  color: var(--color-ink-2);
+}
+.colophon :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+.error {
+  color: var(--color-error);
+}
+
+@media (max-width: 60rem) {
+  .group,
+  .practice__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+  .row {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+  }
+  .row__links {
+    grid-column: 2;
+  }
+  .facts__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2xs);
+  }
+}
