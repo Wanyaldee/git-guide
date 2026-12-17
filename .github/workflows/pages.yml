@@ -31,6 +31,10 @@ jobs:
           node-version: 26
           cache: npm
 
+      # Ubuntu 24.04 の AppArmor が Chrome のサンドボックスを止めるので、CI のランナー上だけ解除する
+      - name: Chrome のサンドボックスを有効にする
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       - uses: browser-actions/setup-chrome@v1
         id: chrome
 
