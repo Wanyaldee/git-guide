@@ -21,7 +21,7 @@ footer: "NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technica
 
 ## このガイドについて
 
-- 番外編では「`git add` → `git commit` → `git push`」の流れを覚えました
+- 番外編（または「00 入門」）では「`git add` → `git commit` → `git push`」の流れを覚えました
 - 詳細編では、**そのコマンドで何が起きているのか**を図で確かめます
 - AI と一緒にコードを書くのが当たり前になるほど、Git は必須の道具になります
   - AI が書いた変更を**差分で確認する**
@@ -37,7 +37,7 @@ footer: "NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technica
 
 | 区分 | 内容 |
 |---|---|
-| <span class="badge">必修</span> | 00 はじめに ／ 01 仕組み ／ 02 基本コマンド ／ 03 戻し方 ／ 05 GitHub |
+| <span class="badge">必修</span> | 00 入門 ／ 00 はじめに ／ 01 仕組み ／ 02 基本コマンド ／ 03 戻し方 ／ 05 GitHub |
 | <span class="badge">発展</span> | 04 ブランチとマージ ／ 06 AI 時代の Git |
 | <span class="badge">活用</span> | 07 日記 ／ 08 ES ／ 09 レポート ／ 10 Issue でタスク管理 |
 | <span class="badge">付録</span> | 99 コマンド早見表とよくあるエラー |
