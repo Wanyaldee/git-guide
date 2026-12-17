@@ -1,0 +1,169 @@
+/* @theme kosen-guide */
+/* 番外編（pptx）のデザインを再現する：紺の表紙・章扉、白の本文、上下のオレンジ帯 */
+@import "default";
+
+:root {
+  --navy: #0f2742;
+  --blue: #165e83;
+  --accent: #1a9cd8;
+  --band: #f4a27b;
+  --text: #333a44;
+  --muted: #6b7380;
+  --card: #f8f9fb;
+  --line: #dfe3e8;
+}
+
+section {
+  width: 1280px;
+  height: 720px;
+  padding: 72px 88px 64px;
+  font-family: "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 26px;
+  line-height: 1.6;
+  color: var(--text);
+  background: #fff;
+  /* 上下のオレンジ帯（border だとフッターが切れるので inset の影で描く）*/
+  box-shadow: inset 0 18px 0 var(--band), inset 0 -22px 0 var(--band);
+}
+section { display: flex; flex-direction: column; justify-content: flex-start; }
+section > * { flex: none; }
+
+/* 章ラベル（例: <p class="eyebrow">2. BASIC</p>）*/
+section .eyebrow {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--blue);
+}
+
+section h1,
+section h2 {
+  color: var(--navy);
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+section h1 { font-size: 48px; }
+section h2 { font-size: 40px; }
+section h3 { font-size: 30px; color: var(--navy); margin: 0 0 12px; }
+section strong { color: var(--navy); }
+section a { color: var(--accent); }
+
+section ul,
+section ol { margin: 0; padding-left: 1.2em; }
+section li { margin: 6px 0; }
+
+/* コード：番外編の端末画像に合わせた暗い背景 */
+section pre {
+  background: #2b0f2e;
+  color: #f2f2f2;
+  border-radius: 6px;
+  padding: 14px 20px;
+  font-size: 22px;
+  line-height: 1.45;
+}
+section pre code { background: transparent; color: inherit; }
+/* 暗い背景で読める配色に上書き */
+section pre .hljs-string,
+section pre .hljs-attr { color: #f4c9a8; }
+section pre .hljs-keyword,
+section pre .hljs-built_in,
+section pre .hljs-meta { color: #8fd3ff; }
+section pre .hljs-comment { color: #a9a0aa; font-style: italic; }
+section pre .hljs-number,
+section pre .hljs-literal,
+section pre .hljs-variable { color: #b9f2a1; }
+section :not(pre) > code {
+  background: #eef2f6;
+  color: var(--navy);
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+section table { border-collapse: collapse; font-size: 22px; width: 100%; }
+section th { background: var(--blue); color: #fff; text-align: left; }
+section th,
+section td { border: 1px solid #222; padding: 8px 12px; }
+section tr:nth-child(even) td { background: #f0f3f6; }
+
+/* 注意ボックス（<div class="note">…</div>）*/
+section .note {
+  background: #fdefe7;
+  border-radius: 8px;
+  padding: 16px 24px;
+  color: #7a3a12;
+  font-weight: 700;
+}
+
+/* 2カラム（<div class="cols"><div>…</div><div>…</div></div>）*/
+section .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+
+section img { max-width: 100%; }
+section figure,
+section .figure { text-align: center; }
+section .caption { text-align: center; font-size: 22px; color: var(--text); }
+
+/* フッター：下のオレンジ帯の上に右寄せ */
+section footer {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  padding: 0 12px;
+  text-align: right;
+  font-size: 13px;
+  line-height: 22px;
+  color: #3a2a20;
+  letter-spacing: 0.02em;
+}
+section::after {
+  right: 88px;
+  bottom: 30px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* 表紙・章扉：紺の背景 + 右上の丸 */
+section.title,
+section.section {
+  background: var(--navy);
+  color: #fff;
+  justify-content: center;
+}
+section.title::before,
+section.section::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  right: 72px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 64px -40px 0 -36px var(--accent);
+}
+section.title h1,
+section.section h1 { color: #fff; }
+section.title { text-align: center; }
+section.title h1 { font-size: 64px; margin-top: 120px; }
+section.title h2 { font-size: 30px; font-weight: 400; color: #c9d3de; }
+section.title p { color: #f4c9a8; font-weight: 700; font-size: 22px; }
+section.title::after,
+section.section::after { color: #8090a4; }
+
+section.section { padding-left: 110px; }
+section.section .num { color: var(--accent); font-size: 36px; font-weight: 700; margin: 0; }
+section.section h1 { font-size: 64px; margin: 0; }
+section.section p { color: #c9d3de; font-size: 26px; margin: 0; }
+
+/* 区分バッジ（表紙に <span class="badge">必修</span>）*/
+section .badge {
+  display: inline-block;
+  padding: 2px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}

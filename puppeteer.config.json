@@ -1,0 +1,1 @@
+{ "headless": "shell", "args": ["--no-sandbox"] }

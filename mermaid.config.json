@@ -1,0 +1,24 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Noto Sans CJK JP, Noto Sans JP, sans-serif",
+    "primaryColor": "#E8F1F8",
+    "primaryBorderColor": "#165E83",
+    "primaryTextColor": "#0F2742",
+    "lineColor": "#165E83",
+    "git0": "#165E83",
+    "git1": "#1A9CD8",
+    "git2": "#E07B39",
+    "git3": "#1B6E2E",
+    "gitBranchLabel0": "#ffffff",
+    "gitBranchLabel1": "#ffffff",
+    "gitBranchLabel2": "#ffffff",
+    "gitBranchLabel3": "#ffffff",
+    "commitLabelFontSize": "14px",
+    "edgeLabelBackground": "#ffffff"
+  },
+  "gitGraph": {
+    "mainBranchName": "main",
+    "showCommitLabel": true
+  }
+}

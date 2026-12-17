@@ -7,10 +7,13 @@
     "dev": "vp dev",
     "test": "vp test run",
     "check:slides": "node scripts/check-slides.mjs",
-    "build": "tsc && vp build",
-    "preview": "vp preview"
+    "build": "npm run check:slides && npm run build:slides && tsc && vp build",
+    "preview": "vp preview",
+    "build:slides": "node scripts/build-slides.mjs"
   },
   "devDependencies": {
+    "@marp-team/marp-cli": "^4.5.1",
+    "@mermaid-js/mermaid-cli": "^12.2.0",
     "typescript": "~7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@1.5.0",
     "vite-plus": "1.5.0",
@@ -25,5 +28,8 @@
       "version": "12.2.3",
       "onFail": "download"
     }
+  },
+  "allowScripts": {
+    "puppeteer@25.19.0": true
   }
 }
