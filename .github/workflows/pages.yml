@@ -45,7 +45,7 @@ jobs:
       - name: PDF に日本語が入っているか確認
         run: |
           sudo apt-get install -y poppler-utils
-          pdftotext dist/slides/00-setup.pdf - | grep -q "使い方"
+          pdftotext dist/slides/00-setup.pdf - | grep -q "詳細編"
 
       - uses: actions/upload-pages-artifact@v3
         with:
