@@ -5,13 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
+    "test": "vp test run",
+    "check:slides": "node scripts/check-slides.mjs",
     "build": "tsc && vp build",
     "preview": "vp preview"
   },
   "devDependencies": {
     "typescript": "~7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@1.5.0",
-    "vite-plus": "1.5.0"
+    "vite-plus": "1.5.0",
+    "yaml": "^2.9.1"
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@1.5.0"
