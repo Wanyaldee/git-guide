@@ -10,3 +10,4 @@
 - [ ] VS Code で差分を開いたところ（赤が削除・緑が追加） (02-diff.png)
 - [ ] revert の後の Git Graph（Revert コミットが増えた様子） (03-revert-after.png)
 - [ ] VS Code でコンフリクトしたファイルを開いたところ（Accept Current / Incoming / Both） (04-conflict-vscode.png)
+- [ ] 架空のリポジトリの Projects ボード（未着手・作業中・完了の列に Issue が並ぶ） (10-projects-board.png)

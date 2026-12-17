@@ -13,7 +13,7 @@ cat > "$tmp" <<HTML
 <html><body style="margin:0;width:1200px;height:600px;display:flex;align-items:center;justify-content:center;
 background:repeating-linear-gradient(45deg,#f6eee8 0 24px,#eee2db 24px 48px);font-family:'BIZ UDPGothic',sans-serif">
 <div style="text-align:center;color:#241e1a;border:4px dashed #241e1a;padding:40px 64px;background:#fbf8f4">
-<div style="font-size:44px;font-weight:700">Git Graph スクショ差し替え予定</div>
+<div style="font-size:44px;font-weight:700">スクリーンショット差し替え予定</div>
 <div style="font-size:30px;margin-top:16px;color:#241e1a">$caption</div>
 <div style="font-size:22px;margin-top:12px;color:#625953">images/$name.png</div></div></body></html>
 HTML
