@@ -46,6 +46,24 @@ a:active {
   color: var(--color-ink-2);
 }
 
+/* 公開した理由：見出しを左、本文を右 */
+.why {
+  padding-bottom: var(--section-gap-s);
+}
+.why__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--gap-columns);
+  padding-top: var(--space-xl);
+  border-top: 3px solid var(--color-ink);
+}
+.why__body {
+  font-size: var(--text-lg);
+}
+.why__body p + p {
+  margin-top: var(--space-md);
+}
+
 /* スライド一覧：区分ごとに、見出しを左・行を右 */
 .decks {
   padding-bottom: var(--section-gap-s);
@@ -166,6 +184,7 @@ a:active {
 
 @media (max-width: 60rem) {
   .group,
+  .why__grid,
   .practice__grid {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-lg);
