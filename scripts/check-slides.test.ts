@@ -6,6 +6,7 @@ import {
   FOOTER,
   checkDeck,
   checkScreenshotList,
+  loadForbiddenWords,
   loadPracticeNames,
 } from "./check-slides.mjs";
 
@@ -62,13 +63,20 @@ describe("checkDeck", () => {
     expect(checkDeck(deckPath, src, ok).errors).toEqual([]);
   });
 
-  it.each(["***REMOVED***", "***REMOVED***", "***REMOVED***", "taro.yamada@gmail.com", "a@icloud.com"])(
-    "実データらしき文字列 %s はエラー",
+  it.each(["taro.yamada@gmail.com", "a@icloud.com"])(
+    "実在しそうなメールアドレス %s はエラー",
     (word) => {
       const r = checkDeck(deckPath, front() + `本文 ${word}\n`, none);
       expect(r.errors.some((e) => e.startsWith("実データ禁止"))).toBe(true);
     },
   );
+
+  it("渡された禁止語はエラー、渡していない語はエラーにならない", () => {
+    const src = front() + "本文 ダミー案件A の話\n";
+    expect(checkDeck(deckPath, src, none).errors).toEqual([]);
+    const r = checkDeck(deckPath, src, none, ["ダミー案件A"]);
+    expect(r.errors).toContain("実データ禁止の文字列があります: ダミー案件A");
+  });
 
   it("example.invalid のような架空アドレスは許可", () => {
     const r = checkDeck(deckPath, front() + "guide@example.invalid\n", none);
@@ -119,5 +127,20 @@ describe("loadPracticeNames", () => {
       "practice/04-conflict",
       "practice/04-conflict-feature",
     ]);
+  });
+});
+
+describe("loadForbiddenWords", () => {
+  it("環境変数とローカルファイルの両方から読み、空行と # 行は無視する", () => {
+    const d = mkdtempSync(join(tmpdir(), "fw-"));
+    const file = join(d, "forbidden-words.local");
+    writeFileSync(file, "# コメント\nダミー語B\n\n");
+    expect(loadForbiddenWords({ env: "ダミー語A\n ダミー語C \n", file }).sort()).toEqual(
+      ["ダミー語A", "ダミー語B", "ダミー語C"].sort(),
+    );
+  });
+
+  it("どちらも無ければ空配列", () => {
+    expect(loadForbiddenWords({ env: undefined, file: "/nonexistent/x" })).toEqual([]);
   });
 });

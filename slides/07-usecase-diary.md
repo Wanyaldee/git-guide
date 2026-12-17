@@ -114,7 +114,7 @@ $ git grep "テスト"                       # 全部の日記から言葉を探
 
 ### やってみよう
 
-1. `gh repo create diary --private` で日記用のリポジトリを作る
+1. `gh repo create diary --private --clone` で日記用のリポジトリを作り、`cd diary` する
 2. `diary/` フォルダと今日の日付のファイルを作り、3行書く
 3. `git add` → `git commit -m "日記: <今日の日付>"` → `git push`
 4. 1週間続けたら、`git log --oneline` で並んだ履歴を見る

@@ -59,9 +59,9 @@ GitHub に置き場所を作って、手元とつなぐ
 <p class="one">gh は GitHub をコマンドから操作するツール</p>
 
 ```bash
-$ sudo apt install gh                 # 1回だけ
-$ gh auth login                       # 1回だけ。ブラウザで GitHub にログイン
-$ gh repo create kadai --private      # Private のリポジトリ kadai を作る
+$ sudo apt install gh                      # 1回だけ
+$ gh auth login                            # 1回だけ。ブラウザで GitHub にログイン
+$ gh repo create kadai --private --clone   # Private の kadai を作って clone する
 ```
 
 ブラウザから作ってもかまいません（GitHub 右上の ＋ → New repository → **Private** を選ぶ）。
@@ -173,7 +173,8 @@ a.out
 
 - コンパイルでできるファイル（`a.out`・`*.o`）は、ソースから作り直せるので入れない
 - `.gitignore` 自体はコミットする
-- 書いたファイルは `git status` に出なくなる
+- まだコミットしていないファイルは、書くと `git status` に出なくなる
+- コミット済みのものは `git rm --cached` で外す
 
 </div>
 </div>

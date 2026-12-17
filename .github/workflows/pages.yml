@@ -45,6 +45,8 @@ jobs:
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
           PUPPETEER_EXECUTABLE_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          # 公開スライドに出してはいけない語（1行1語）。語そのものはリポジトリに書かない
+          FORBIDDEN_WORDS: ${{ secrets.FORBIDDEN_WORDS }}
 
       - name: PDF に日本語が入っているか確認
         run: |

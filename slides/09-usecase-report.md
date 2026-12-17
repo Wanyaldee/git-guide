@@ -157,7 +157,7 @@ report-exp1/
 
 ### やってみよう
 
-1. `gh repo create report-exp1 --private` でリポジトリを作る
+1. `gh repo create report-exp1 --private --clone` でリポジトリを作り、`cd report-exp1` する
 2. `report.md` に「目的」「方法」を、1文ごとに改行して書いてコミットする
 3. 1文だけ書き換えて `git diff` を見る（どの文が変わったか分かる？）
 4. `git log --oneline` で、作業の記録が並んでいるのを見る

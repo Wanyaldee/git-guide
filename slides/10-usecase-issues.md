@@ -60,6 +60,7 @@ $ gh issue list --label "p:now"      # 今すぐやるものだけ見る
 ```yaml
 # .github/ISSUE_TEMPLATE/deadline.yml
 name: 締め切りのある課題
+description: 締め切りのある課題を登録する
 labels: ["proj:kadai", "type:task"]
 body:
   - type: input
@@ -143,7 +144,7 @@ flowchart LR
 
 ### やってみよう
 
-1. `gh repo create todo --private` で司令塔用のリポジトリを作る
+1. `gh repo create todo --private --clone` で司令塔用のリポジトリを作り、`cd todo` する
 2. `gh label create "p:now"` などで、ラベルを3つの軸で作る
 3. 今週のやることを、Issue で3つ作る
 4. 1つ終わらせて、`closes #番号` をつけてコミットし push する

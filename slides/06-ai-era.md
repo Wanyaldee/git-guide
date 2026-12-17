@@ -92,6 +92,7 @@ gitGraph BT:
 ```bash
 $ git switch -c ai-try
 # … AI に作業してもらう …
+$ git add . && git commit -m "AI の案"
 $ git switch main
 $ git merge ai-try     # よければ取り込む
 $ git branch -D ai-try # だめなら捨てる
@@ -137,7 +138,8 @@ $ git diff --stat         # ファイルごとの増減だけ見る
 | まだコミットしていない変更を全部捨てたい | `git restore .` |
 | 一部のファイルだけ元に戻したい | `git restore <ファイル>` |
 | AI に頼んだ後のコミットを消したい（push 前） | `git reset --hard <セーブポイントの ID>` |
-| ブランチで試したものを丸ごと捨てたい | `git switch main` → `git branch -D ai-try` |
+| ブランチで試したものを丸ごと捨てたい | ai-try でコミットし、main に戻って<br>`git branch -D ai-try` |
+| AI が作った新しいファイルも消したい | `git clean -n` で確かめてから `git clean -f` |
 | push 済みのコミットを打ち消したい | `git revert <ID>` |
 
 <p class="small">それぞれの詳しい動きは「03 戻し方」を見てください。</p>
@@ -192,12 +194,12 @@ GitHub を使うなら、端末から操作できると便利
 <p class="one">ブラウザを開かずに、GitHub の操作を端末で済ませられる</p>
 
 ```bash
-$ gh repo create kadai --private      # リポジトリを作る
-$ gh repo clone <ユーザー名>/kadai     # clone する
-$ gh issue list                       # Issue（やることリスト）を見る
-$ gh issue create                     # Issue を作る
-$ gh pr create                        # Pull Request を作る
-$ gh browse                           # このリポジトリを GitHub で開く
+$ gh repo create kadai --private --clone   # 作って clone する
+$ gh repo clone <ユーザー名>/kadai          # 作ってあるものを clone する
+$ gh issue list                            # Issue（やることリスト）を見る
+$ gh issue create                          # Issue を作る
+$ gh pr create                             # Pull Request を作る
+$ gh browse                                # このリポジトリを GitHub で開く
 ```
 
 <p class="small">入れ方とログインは「05 GitHub と連携する」を見てください。</p>
@@ -229,7 +231,7 @@ $ gh pr diff                # AI が作った Pull Request の差分を読む
 2. `git switch -c ai-try` でブランチを作る
 3. AI にコードの一部を書き換えてもらう
 4. `git diff` で変更を読み、説明できるか確かめる
-5. よければ main にマージ、だめならブランチごと捨てる
+5. ai-try でコミットし、よければ main にマージ、だめならブランチごと捨てる
 6. `gh browse` で GitHub を開き、履歴を確かめる
 
 </div>

@@ -8,13 +8,22 @@ export const FOOTER =
   "NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technical Assistant Koya Okada";
 export const CATEGORIES = ["必修", "発展", "活用", "付録"];
 
-// 公開リポジトリに入れてはいけない実データの目印
-const FORBIDDEN = [
-  /***REMOVED***/,
-  /***REMOVED***/,
-  /***REMOVED***/,
-  /[\w.+-]+@(gmail|yahoo|icloud|outlook|hotmail)\.(com|co\.jp)/,
-];
+// 公開リポジトリに入れてはいけない実データの目印。
+// 個人の案件名などの禁止語そのものは公開リポジトリに書かず、
+// gitignore 済みの forbidden-words.local か CI シークレット FORBIDDEN_WORDS（1行1語）から読む。
+const FORBIDDEN = [/[\w.+-]+@(gmail|yahoo|icloud|outlook|hotmail)\.(com|co\.jp)/];
+export const FORBIDDEN_WORDS_FILE = "forbidden-words.local";
+
+export function loadForbiddenWords({
+  env = process.env.FORBIDDEN_WORDS,
+  file = FORBIDDEN_WORDS_FILE,
+} = {}) {
+  const text = [env ?? "", existsSync(file) ? readFileSync(file, "utf8") : ""].join("\n");
+  return text
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#"));
+}
 
 export function parseFrontMatter(src) {
   const m = src.match(/^---\n([\s\S]*?)\n---\n?/);
@@ -22,7 +31,7 @@ export function parseFrontMatter(src) {
   return { data: parse(m[1]) ?? {}, body: src.slice(m[0].length) };
 }
 
-export function checkDeck(path, src, practiceNames) {
+export function checkDeck(path, src, practiceNames, forbiddenWords = []) {
   const errors = [];
   const { data } = parseFrontMatter(src);
 
@@ -40,6 +49,9 @@ export function checkDeck(path, src, practiceNames) {
   for (const re of FORBIDDEN) {
     const hit = src.match(re);
     if (hit) errors.push(`実データ禁止の文字列があります: ${hit[0]}`);
+  }
+  for (const word of forbiddenWords) {
+    if (src.includes(word)) errors.push(`実データ禁止の文字列があります: ${word}`);
   }
 
   // markdown の仕様で、記号で終わる太字の直後に文字が続くと（例: **親（parent）**を）太字にならない
@@ -88,11 +100,14 @@ export function loadPracticeNames(dir = "scripts/practice") {
 export function checkAll(root = ".") {
   const slidesDir = join(root, "slides");
   const practice = loadPracticeNames(join(root, "scripts/practice"));
+  const forbidden = loadForbiddenWords({ file: join(root, FORBIDDEN_WORDS_FILE) });
   const errors = [];
   const warnings = [];
+  if (forbidden.length === 0)
+    warnings.push(`禁止語リストが未設定です（${FORBIDDEN_WORDS_FILE} か FORBIDDEN_WORDS）`);
   for (const f of readdirSync(slidesDir).filter((f) => f.endsWith(".md")).sort()) {
     const p = join(slidesDir, f);
-    const r = checkDeck(p, readFileSync(p, "utf8"), practice);
+    const r = checkDeck(p, readFileSync(p, "utf8"), practice, forbidden);
     errors.push(...r.errors.map((e) => `${f}: ${e}`));
     warnings.push(...r.warnings.map((w) => `${f}: ${w}`));
   }

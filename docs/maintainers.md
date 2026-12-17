@@ -25,3 +25,13 @@ collaborator を追加しないでください。追加すると、その人は 
 ## 練習用ブランチ
 
 `scripts/practice/<name>.sh` が練習の状態を作り、`scripts/publish-practice.sh <name>` が `practice/<name>` ブランチと、開始地点のタグ `practice-start/<name>` を push します（ブランチと同じ名前のタグにすると `git switch` で「名前があいまい」と警告が出るため、タグ名を分けています）。作者と日時を固定しているので、作り直しても同じコミットハッシュになります。
+
+## 公開してはいけない語の検査
+
+`scripts/check-slides.mjs` は、スライドに個人の案件名などが入っていないかを検査します。
+禁止語そのものは公開リポジトリに書かず、次のどちらかに1行1語で置きます（`#` で始まる行はコメント）。
+
+- 手元：リポジトリ直下の `forbidden-words.local`（`.gitignore` の `*.local` で除外済み）
+- CI：リポジトリのシークレット `FORBIDDEN_WORDS`（`gh secret set FORBIDDEN_WORDS < forbidden-words.local`）
+
+どちらも無いと、check-slides が「禁止語リストが未設定です」と警告します。

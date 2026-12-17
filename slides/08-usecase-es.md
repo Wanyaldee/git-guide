@@ -126,7 +126,7 @@ $ git show maru-maru-es-submitted:es/maru-maru/self-pr.md   # 出した版を読
 
 ### やってみよう
 
-1. `gh repo create es --private` で ES 用のリポジトリを作る
+1. `gh repo create es --private --clone` で ES 用のリポジトリを作り、`cd es` する
 2. `common/self-pr.md` に自己PRを書いてコミットする
 3. 架空の会社フォルダにコピーして一部を書き換え、コミットする
 4. `git diff --no-index --word-diff=color --word-diff-regex=.` で原本と比べる
