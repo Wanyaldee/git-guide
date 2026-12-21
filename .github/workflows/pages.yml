@@ -21,12 +21,12 @@ jobs:
       # puppeteer に Chrome をダウンロードさせず、setup-chrome のものを使う
       PUPPETEER_SKIP_DOWNLOAD: "true"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: 日本語フォント
         run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-morisawa-bizud-gothic fonts-dejavu-core
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: npm
@@ -35,7 +35,7 @@ jobs:
       - name: Chrome のサンドボックスを有効にする
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
-      - uses: browser-actions/setup-chrome@v1
+      - uses: browser-actions/setup-chrome@v2
         id: chrome
 
       - run: npm ci
@@ -53,7 +53,7 @@ jobs:
           sudo apt-get install -y poppler-utils
           pdftotext dist/slides/00-setup.pdf - | grep -q "詳細編"
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
@@ -65,4 +65,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
