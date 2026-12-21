@@ -39,7 +39,7 @@ footer: "NATIONAL INSTITUTE OF TECHNOLOGY, KAGAWA COLLEGE Murakami Lab. Technica
 |---|---|
 | <span class="badge">必修</span> | 00 入門 ／ 00 はじめに ／ 01 仕組み ／ 02 基本コマンド ／ 03 戻し方 ／ 05 GitHub |
 | <span class="badge">発展</span> | 04 ブランチとマージ ／ 06 AI 時代の Git |
-| <span class="badge">活用</span> | 07 日記 ／ 08 ES ／ 09 レポート ／ 10 Issue でタスク管理 |
+| <span class="badge">活用</span> | 07 日記 ／ 08 ES ／ 09 レポート ／ 10 Issue でタスク管理 ／ 11 技術ブログ |
 | <span class="badge">付録</span> | 99 コマンド早見表とよくあるエラー |
 
 まずは必修を上から順に。発展と活用は、興味のあるところから読んでください。
